@@ -87,23 +87,17 @@ document.getElementById('examList').innerHTML=
 country ? "<h3>Exams in "+country+"</h3>"+(exams[country]||["More exams coming soon"]).map(e=>"<p>"+e+"</p>").join("") : "Select a country.";
 }
 </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyABJE0P5UFbvO-q-J-BiubCH78XExudzLY",
-    authDomain: "global-exam-academy.firebaseapp.com",
-    projectId: "global-exam-academy",
-    storageBucket: "global-exam-academy.firebasestorage.app",
-    messagingSenderId: "361125739346",
-    appId: "1:361125739346:web:b01d2dcb41e7eca5e1d88b"
-  };
+<script>
+  const SUPABASE_URL = "https://flmvhdtdnyivslshrhjf.supabase.co";
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
-  </script>
+  const SUPABASE_KEY = "sb_publishable_DCHbnLDAvubsHHnzCqoNbA_WZpEW38d";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+</script>
 </body>
 </html>
