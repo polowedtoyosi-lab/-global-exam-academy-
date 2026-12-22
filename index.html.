@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Exam Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17243a}
+header{background:#102b50;color:white;padding:20px;text-align:center}
+nav{background:#174c82;padding:13px;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none}
+.hero{padding:55px 20px;text-align:center;background:#dcecff}
+.hero h1{font-size:32px}
+button{background:#145da0;color:white;border:0;padding:12px 20px;border-radius:7px}
+section{padding:25px 18px;max-width:950px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 9px #ddd}
+select,input{width:100%;padding:12px;margin:10px 0;border:1px solid #bbb;border-radius:6px}
+footer{text-align:center;background:#102b50;color:white;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>GLOBAL EXAM ACADEMY</h1>
+<p>Your Gateway to Worldwide Academic Success</p>
+</header>
+<nav>
+<a href="#exams">Exams</a>
+<a href="#features">Features</a>
+<a href="#admin">Admin</a>
+</nav>
+<div class="hero">
+<h1>Study. Practise. Succeed.</h1>
+<p>Prepare for examinations from countries around the world.</p>
+<a href="#exams"><button>Start Learning</button></a>
+</div>
+<section id="exams">
+<h2>Explore Examinations</h2>
+<select id="country" onchange="showExams()">
+<option value="">Choose your country</option>
+<option>Nigeria</option><option>Ghana</option>
+<option>Benin Republic</option><option>United States</option>
+<option>United Kingdom</option><option>Canada</option>
+<option>France</option><option>India</option>
+<option>South Africa</option><option>Kenya</option>
+</select>
+<div id="examList" class="card">Select a country to explore exams.</div>
+</section>
+<section id="features">
+<h2>Our Learning Features</h2>
+<div class="grid">
+<div class="card"><h3>CBT Practice</h3><p>Practise computer-based examinations.</p></div>
+<div class="card"><h3>Past Questions</h3><p>Study questions and explanations.</p></div>
+<div class="card"><h3>Video Lessons</h3><p>Learn with educational videos.</p></div>
+<div class="card"><h3>Student Dashboard</h3><p>Track your learning progress.</p></div>
+<div class="card"><h3>Live Classes</h3><p>Join online learning sessions.</p></div>
+<div class="card"><h3>AI Tutor</h3><p>Get help understanding your subjects.</p></div>
+</div>
+</section>
+<section id="admin">
+<h2>Admin Area</h2>
+<p>Admin access and result publishing will be activated after secure server setup.</p>
+<button onclick="alert('Secure admin login will be added in the next development stage.')">Admin Login</button>
+</section>
+<footer>
+<p>© 2026 Global Exam Academy</p>
+<p>Learn Without Borders.</p>
+</footer>
+<script>
+function showExams(){
+let country=document.getElementById('country').value;
+let exams={
+"Nigeria":["WAEC","JAMB","NECO"],
+"Ghana":["WASSCE","BECE"],
+"Benin Republic":["Baccalauréat","BEPC"],
+"United States":["SAT","ACT","GED"],
+"United Kingdom":["GCSE","A-Level"],
+"Canada":["Provincial Exams","GED"],
+"France":["Baccalauréat","Brevet"],
+"India":["CBSE","JEE","NEET"],
+"South Africa":["NSC Matric"],
+"Kenya":["KCSE"]
+};
+document.getElementById('examList').innerHTML=
+country ? "<h3>Exams in "+country+"</h3>"+(exams[country]||["More exams coming soon"]).map(e=>"<p>"+e+"</p>").join("") : "Select a country.";
+}
+</script>
+</body>
+</html>
